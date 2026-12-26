@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!-- This tells the browser we are using HTML5 -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Makes the page fit phone screens -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StudySpark | Student Coding Club</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <header class="navbar">
+    <a class="logo" href="#home">StudySpark</a>
+
+    <!-- Button only shows on small screens -->
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+
+    <nav id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ========== HOME ========== -->
+  <section id="home" class="home">
+    <div class="home-text">
+      <p class="built-badge">This website was built using Cursor</p>
+      <p class="tag">Student coding club</p>
+      <h1>Learn to code, one small project at a time.</h1>
+      <p>
+        StudySpark is a friendly club where beginners practice HTML, CSS,
+        and JavaScript together. No experience needed — just curiosity.
+      </p>
+      <a class="btn" href="#contact">Join the club</a>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section id="about" class="about">
+    <h2>About us</h2>
+    <p class="lead">
+      We meet after class to build simple websites, share tips, and help
+      each other when something breaks.
+    </p>
+
+    <div class="cards">
+      <article class="card">
+        <h3>Who we are</h3>
+        <p>Students who want a calm place to practice web basics without pressure.</p>
+      </article>
+      <article class="card">
+        <h3>What we do</h3>
+        <p>Short lessons, pair programming, and tiny projects you can finish in one sitting.</p>
+      </article>
+      <article class="card">
+        <h3>How to start</h3>
+        <p>Send us a message. We will tell you the next meetup time and what to bring.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <p class="lead">Tell us your name and why you want to join. We reply by email.</p>
+
+    <form id="contactForm" novalidate>
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" placeholder="Your name" required>
+
+      <label for="email">Email</label>
+      <input type="email" id="email" name="email" placeholder="you@school.edu" required>
+
+      <label for="message">Message</label>
+      <textarea id="message" name="message" rows="4" placeholder="I want to learn..." required></textarea>
+
+      <button class="btn" type="submit">Send message</button>
+      <!-- This paragraph stays empty until the form is checked -->
+      <p id="formMessage" class="form-message" role="status"></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>StudySpark · A practice site made with HTML, CSS, and JavaScript.</p>
+    <p class="built-line">This website was built using Cursor</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

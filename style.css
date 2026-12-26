@@ -1,0 +1,286 @@
+/* ========== BASE ========== */
+/* These variables keep colors in one place */
+:root {
+  --ink: #1c2430;
+  --muted: #5c6778;
+  --bg: #f6f3ee;
+  --card: #ffffff;
+  --accent: #e07a3d;
+  --accent-dark: #c4622a;
+  --line: #e4ddd4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.6;
+}
+
+/* ========== NAVBAR ========== */
+.navbar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 8%;
+  background: #fffdf9;
+  border-bottom: 1px solid var(--line);
+  z-index: 10;
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.menu-btn {
+  display: none;
+  border: 1px solid var(--line);
+  background: white;
+  padding: 0.4rem 0.7rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+nav {
+  display: flex;
+  gap: 1.4rem;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: var(--accent-dark);
+}
+
+/* ========== SHARED ========== */
+section {
+  padding: 4.5rem 8%;
+}
+
+h1, h2, h3 {
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+h2 {
+  font-size: 2rem;
+  margin-bottom: 0.6rem;
+}
+
+.lead {
+  color: var(--muted);
+  max-width: 38rem;
+  margin-bottom: 1.8rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--accent);
+  color: white;
+  text-decoration: none;
+  border: none;
+  border-radius: 8px;
+  padding: 0.7rem 1.2rem;
+  font-family: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: var(--accent-dark);
+}
+
+/* ========== HOME ========== */
+.home {
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(160deg, #fff8f2 0%, #f3efe8 55%, #efe4d6 100%);
+}
+
+.home-text {
+  max-width: 36rem;
+}
+
+/* .home p also sets a color. This selector is more specific, so the badge stays white. */
+.home .built-badge {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: #1c2430;
+  color: #ffffff;
+  font-weight: 700;
+  font-family: "Segoe UI", Arial, sans-serif;
+  font-size: 0.85rem;
+  letter-spacing: 0.01em;
+  line-height: 1.4;
+}
+
+.tag {
+  color: var(--accent-dark);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  margin-bottom: 0.6rem;
+}
+
+.home h1 {
+  font-size: 2.6rem;
+  margin-bottom: 0.8rem;
+}
+
+.home p {
+  color: var(--muted);
+  margin-bottom: 1.4rem;
+}
+
+/* ========== ABOUT ========== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 1.2rem;
+}
+
+.card h3 {
+  margin-bottom: 0.4rem;
+}
+
+.card p {
+  color: var(--muted);
+}
+
+/* ========== CONTACT ========== */
+.contact {
+  background: #fffdf9;
+  border-top: 1px solid var(--line);
+}
+
+form {
+  max-width: 28rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+label {
+  margin-top: 0.6rem;
+  font-size: 0.95rem;
+}
+
+input, textarea {
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: white;
+}
+
+input:focus, textarea:focus {
+  outline: 2px solid #f0c2a4;
+  border-color: var(--accent);
+}
+
+form .btn {
+  margin-top: 0.9rem;
+  width: fit-content;
+}
+
+.form-message {
+  min-height: 1.4rem;
+  margin-top: 0.4rem;
+  font-size: 0.95rem;
+}
+
+.form-message.ok {
+  color: #1f7a45;
+}
+
+.form-message.err {
+  color: #b42318;
+}
+
+footer {
+  text-align: center;
+  padding: 1.4rem 8%;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.built-line {
+  margin-top: 0.35rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ========== PHONE LAYOUT ========== */
+/* Below 700px, stack the cards and turn the menu into a dropdown */
+@media (max-width: 700px) {
+  .menu-btn {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    background: #fffdf9;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav.open {
+    display: flex;
+  }
+
+  nav a {
+    padding: 0.85rem 8%;
+    border-top: 1px solid var(--line);
+  }
+
+  .built-badge {
+    font-size: 0.8rem;
+    text-align: center;
+    max-width: 100%;
+  }
+
+  .home h1 {
+    font-size: 2rem;
+  }
+
+  .cards {
+    grid-template-columns: 1fr;
+  }
+}
