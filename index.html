@@ -1,21 +1,29 @@
 <!DOCTYPE html>
-<!-- This tells the browser we are using HTML5 -->
+<!-- HTML5 page for the StudySpark student coding club -->
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <!-- Makes the page fit phone screens -->
+  <!-- Lets the layout shrink to fit a phone -->
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>StudySpark | Student Coding Club</title>
+  <!-- Modern font from Google. The CSS and JS files use relative paths for GitHub Pages. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <!-- ========== NAVBAR ========== -->
   <header class="navbar">
-    <a class="logo" href="#home">StudySpark</a>
+    <a class="logo" href="#home">Study<span>Spark</span></a>
 
-    <!-- Button only shows on small screens -->
-    <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+    <!-- This button only appears on small screens -->
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
 
     <nav id="navLinks">
       <a href="#home">Home</a>
@@ -26,11 +34,13 @@
 
   <!-- ========== HOME ========== -->
   <section id="home" class="home">
-    <div class="home-text">
+    <!-- Moving color layer behind the hero text -->
+    <div class="hero-glow" aria-hidden="true"></div>
+    <div class="home-text reveal">
       <p class="built-badge">This website was built using Cursor</p>
       <p class="tag">Student coding club</p>
       <h1>Learn to code, one small project at a time.</h1>
-      <p>
+      <p class="hero-copy">
         StudySpark is a friendly club where beginners practice HTML, CSS,
         and JavaScript together. No experience needed — just curiosity.
       </p>
@@ -40,22 +50,24 @@
 
   <!-- ========== ABOUT ========== -->
   <section id="about" class="about">
-    <h2>About us</h2>
-    <p class="lead">
-      We meet after class to build simple websites, share tips, and help
-      each other when something breaks.
-    </p>
+    <div class="reveal">
+      <h2>About us</h2>
+      <p class="lead">
+        We meet after class to build simple websites, share tips, and help
+        each other when something breaks.
+      </p>
+    </div>
 
     <div class="cards">
-      <article class="card">
+      <article class="card reveal">
         <h3>Who we are</h3>
         <p>Students who want a calm place to practice web basics without pressure.</p>
       </article>
-      <article class="card">
+      <article class="card reveal">
         <h3>What we do</h3>
         <p>Short lessons, pair programming, and tiny projects you can finish in one sitting.</p>
       </article>
-      <article class="card">
+      <article class="card reveal">
         <h3>How to start</h3>
         <p>Send us a message. We will tell you the next meetup time and what to bring.</p>
       </article>
@@ -64,10 +76,12 @@
 
   <!-- ========== CONTACT ========== -->
   <section id="contact" class="contact">
-    <h2>Contact</h2>
-    <p class="lead">Tell us your name and why you want to join. We reply by email.</p>
+    <div class="reveal">
+      <h2>Contact</h2>
+      <p class="lead">Tell us your name and why you want to join. We reply by email.</p>
+    </div>
 
-    <form id="contactForm" novalidate>
+    <form id="contactForm" class="reveal" novalidate>
       <label for="name">Name</label>
       <input type="text" id="name" name="name" placeholder="Your name" required>
 
@@ -78,7 +92,7 @@
       <textarea id="message" name="message" rows="4" placeholder="I want to learn..." required></textarea>
 
       <button class="btn" type="submit">Send message</button>
-      <!-- This paragraph stays empty until the form is checked -->
+      <!-- Stays empty until the form is checked -->
       <p id="formMessage" class="form-message" role="status"></p>
     </form>
   </section>

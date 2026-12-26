@@ -1,27 +1,49 @@
-// Wait until the HTML is ready before we touch the page
+// Wait until the HTML is ready before we change the page
 document.addEventListener("DOMContentLoaded", function () {
   const menuBtn = document.getElementById("menuBtn");
   const navLinks = document.getElementById("navLinks");
   const form = document.getElementById("contactForm");
   const formMessage = document.getElementById("formMessage");
 
-  // Toggle the mobile menu open and closed
+  // Open and close the phone menu
   menuBtn.addEventListener("click", function () {
-    navLinks.classList.toggle("open");
-    const isOpen = navLinks.classList.contains("open");
-    menuBtn.textContent = isOpen ? "Close" : "Menu";
+    const isOpen = navLinks.classList.toggle("open");
+    menuBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    menuBtn.setAttribute("aria-label", isOpen ? "Close menu" : "Open menu");
   });
 
-  // Close the menu after a link is clicked (helpful on phones)
+  // Close the menu after a link is tapped
   navLinks.addEventListener("click", function (event) {
     if (event.target.tagName === "A") {
       navLinks.classList.remove("open");
-      menuBtn.textContent = "Menu";
+      menuBtn.setAttribute("aria-expanded", "false");
+      menuBtn.setAttribute("aria-label", "Open menu");
     }
   });
 
-  // Check the contact form before "sending"
-  // This demo does not send data to a server. It only shows a message.
+  // Fade sections in when they scroll into view.
+  // If the browser has no IntersectionObserver, show everything right away.
+  const revealItems = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+
+    revealItems.forEach(function (item) {
+      observer.observe(item);
+    });
+  } else {
+    revealItems.forEach(function (item) {
+      item.classList.add("visible");
+    });
+  }
+
+  // This demo does not send the form to a server. It only checks the fields.
   form.addEventListener("submit", function (event) {
     event.preventDefault();
 
@@ -37,7 +59,6 @@ document.addEventListener("DOMContentLoaded", function () {
       return;
     }
 
-    // A simple check: the email should contain @ and a dot
     if (!email.includes("@") || !email.includes(".")) {
       formMessage.textContent = "Please enter a valid email address.";
       formMessage.classList.add("err");
